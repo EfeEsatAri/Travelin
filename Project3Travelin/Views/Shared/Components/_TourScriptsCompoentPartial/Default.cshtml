@@ -1,0 +1,32 @@
+﻿<script src="/travelin/js/jquery-3.5.1.min.js"></script>
+<script src="/travelin/js/bootstrap.min.js"></script>
+<script src="/travelin/js/fontawesome.min.js"></script>
+<script src="/travelin/js/particles.js"></script>
+<script src="/travelin/js/particlerun.js"></script>
+<script src="/travelin/js/plugin.js"></script>
+<script src="/travelin/js/main.js"></script>
+<script src="/travelin/js/custom-swiper.js"></script>
+<script src="/travelin/js/custom-nav.js"></script>
+
+<script>
+	$(document).ready(function() {
+
+		$('.js-video-button').click(function() {
+			var videoID = $(this).data('video-id');
+			var src = "https://www.youtube.com/embed/" + videoID + "?autoplay=1";
+
+			$('.video-container').html(
+				'<iframe src="'+src+'" allow="autoplay; encrypted-media" allowfullscreen></iframe>'
+			);
+
+			$('.video-figure').css("display","flex").hide().fadeIn();
+		});
+
+		$('.video-close, .video-figure').click(function(e) {
+			if (e.target !== this) return;
+			$('.video-container').html('');
+			$('.video-figure').fadeOut();
+		});
+
+	});
+</script>

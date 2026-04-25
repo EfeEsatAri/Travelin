@@ -1,0 +1,201 @@
+﻿@model TourDetailViewModel
+
+@{
+	Layout = null;
+	int day = 0;
+}
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zxx">
+
+<body>
+	@await Component.InvokeAsync("_TourHeadComponentPartial")
+
+	@await Component.InvokeAsync("_TourHeaderComponentPartial")
+
+	@await Component.InvokeAsync("_TourBannerImageComponentPartial")
+
+	<section class="trending pt-6 pb-0 bg-lgrey">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8">
+					<div class="single-content">
+						<div id="highlight">
+							<div class="single-full-title border-b mb-2 pb-2">
+								<div class="single-title">
+									<h2 class="mb-1">@Model.Tour.Title</h2>
+									<div class="rating-main d-md-flex align-items-center">
+										<p class="mb-0 me-2"><i class="icon-location-pin"></i>@Model.Tour.Country @Model.Tour.City</p>
+										<div class="rating me-2">
+											<span class="fa fa-star checked"></span>
+											<span class="fa fa-star checked"></span>
+											<span class="fa fa-star checked"></span>
+											<span class="fa fa-star checked"></span>
+											<span class="fa fa-star checked"></span>
+										</div>
+										<span>(@ViewBag.rnd)</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="description-images mb-4">
+								<img src="@Model.Tour.ImageUrl" alt="" class="w-100 rounded">
+							</div>
+
+							<div class="description mb-2">
+								<h4>Açıklama</h4>
+								<p>@Model.Tour.Description .</p>
+							</div>
+
+							<div class="tour-includes mb-4">
+								<table>
+									<tbody>
+										<tr>
+											<td><i class="fa fa-clock-o pink mr-1" aria-hidden="true"></i> @Model.Tour.DayNight</td>
+
+											<td><i class="fa fa-users pink mr-1" aria-hidden="true"></i> @Model.Tour.Capacity Kişi</td>
+
+											<td><i class="fa fa-calendar-check-o pink mr-1" aria-hidden="true"></i> @Model.Tour.TourDate.ToString("dd MMM yyyy") </td>
+										</tr>
+										<tr>
+											<td><i class="fa fa-child pink mr-1" aria-hidden="true"></i> Yaş: 10+ </td>
+
+											<td><i class="fa fa-map-marker pink mr-1" aria-hidden="true"></i> @Model.Tour.City </td>
+
+											<td><i class="fa fa-money pink mr-1" aria-hidden="true"></i> @Model.Tour.Price ₺</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							
+								<div id="iternary" class="accrodion-grp faq-accrodion mb-4" data-grp-name="faq-accrodion">
+								@foreach (var tourrota in Model.TourRotas)
+								{
+									day++;
+									<div class="accrodion ">
+										<div class="accrodion-title rounded">
+											<h5 class="mb-0">
+												<span>@day. Gün : </span>@tourrota.Name
+											</h5>
+										</div>
+									</div>
+								}
+
+								</div>
+
+							<div id="single-map" class="single-map mb-4">
+								<h4>Harita</h4>
+								<div class="map rounded overflow-hidden">
+									<div style="width: 100%;">
+										<img src="@Model.Tour.MapImage"
+											 alt="Tur Gidilecek Yerler Haritası"
+											 class="rounded overflow-hidden"
+											 style="width: 100%; height: 400px; object-fit: cover;" />
+									</div>
+								</div>
+							</div>
+
+							<!-- blog comment list -->
+							<div id="single-comments" class="single-comments single-box mb-4">
+								<h5 class="border-b pb-2 mb-2">@Model.Comments.Count Yorum Sayısı</h5>
+								<div class="comment-box d-flex flex-column">
+									@foreach (var comment in Model.Comments)
+									{
+										<div class="comment-content rounded p-3 mb-3 shadow-sm border">
+											<h5 class="mb-1">@comment.Name</h5>
+											<p class="comment-date text-muted small">@comment.CommentDate.ToString("dd MMM yyyy")</p>
+											<div class="comment-rate d-flex align-items-center mb-2">
+												<div class="rating mr-2">
+													@for (int i = 0; i < comment.Score; i++)
+													{
+														<span class="fa fa-star checked text-warning"></span>
+													}
+												</div>
+											</div>
+											<p class="comment mb-2 text-break">@comment.CommentDetail</p>
+											<div class="comment-like text-right">
+												<a href="#" class="like mr-2"><i class="fa fa-thumbs-up"></i></a>
+												<a href="#" class="dislike"><i class="fa fa-thumbs-down"></i></a>
+											</div>
+										</div>
+									}
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- blog review -->
+					<div id="single-add-review" class="single-add-review">
+						<h4>Yeni Yorum Girişi</h4>
+						<form asp-action="AddComment" method="post">
+							<!-- TourId'yi CreateCommentDto'ya bağla -->
+							<input type="hidden" asp-for="CreateCommentDto.TourId" />
+
+							<div class="form-group mb-2">
+								<input type="text" asp-for="CreateCommentDto.Name" placeholder="Adınız" class="form-control" required>
+							</div>
+
+							<div class="form-group mb-2">
+								<textarea asp-for="CreateCommentDto.CommentDetail" placeholder="Yorum..." class="form-control" required></textarea>
+							</div>
+
+							<div class="form-group mb-2">
+								<input type="number" asp-for="CreateCommentDto.Score" min="1" max="5" class="form-control" placeholder="Puan (1–5)" required>
+							</div>
+
+							<button type="submit" class="btn btn-success">
+								<i class="fa fa-paper-plane"></i> Gönder
+							</button>
+						</form>
+					</div>
+				</div>
+
+				<div class="col-lg-4 ps-lg-4">
+					<div class="sidebar-sticky sticky1">
+						<div class="tabs-navbar bg-lgrey mb-4 bordernone rounded overflow-hidden">
+							<div class="row">
+								<div class="col-md-12">
+									<ul id="tabs" class="nav nav-tabs bordernone mb-0">
+										<li class="active">
+											<a data-toggle="tab" href="#highlight" class="rounded box-shadow mb-2 border-all">Tur Başlığı</a>
+										</li>
+										<li >
+											<a data-toggle="tab" href="#iternary" class="rounded box-shadow mb-2 border-all">Gezilcek Yerler</a>
+										</li>
+										<li>
+											<a data-toggle="tab" href="#single-map" class="rounded box-shadow mb-2 border-all">Harita</a>
+										</li>
+										<li>
+											<a data-toggle="tab" href="#single-comments" class="rounded box-shadow mb-2 border-all">Yorumlar</a>
+										</li>
+										<li>
+											<a data-toggle="tab" href="#single-add-review" class="rounded box-shadow mb-2 border-all">Yeni Yorum</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	@await Component.InvokeAsync("_TourVideoCompoentPartial")
+
+	@await Component.InvokeAsync("_TourOurPartnersCompoentPartial")
+
+	@await Component.InvokeAsync("_TourFooterCompoentPartial")
+
+	@await Component.InvokeAsync("_TourScriptsCompoentPartial")
+
+</body>
+</html>
+<script>
+	$(document).on("click", "#submitComment", function(){
+		var form = $(this).closest("form");
+		$.post(form.attr("action"), form.serialize(), function(){
+			location.reload(); // veya sadece yorum kutusunu güncelle
+		});
+	});
+</script>
